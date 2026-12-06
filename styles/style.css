@@ -1,0 +1,226 @@
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 48px;
+    margin-right: 50px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    background: #ffffff;
+    padding: 18px 48px;
+    z-index: 100;
+    color: black;
+}
+
+.logo {
+    text-decoration: none;
+    color: black;
+    font-size: 30px;
+}
+
+.nav a {
+    position: relative;
+    display: inline-block;
+    padding: 6px 0;
+    text-decoration: none;
+    color: #000000;
+}
+
+.nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background: #5B1A2A;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .3s ease;
+}
+
+.nav a:hover::after {
+    transform: scaleX(1);
+}
+
+.nav {
+    display: flex;
+    gap: 25px;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)),
+        url("../images/coffee-bg.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: white;
+    margin-top: 80px;
+    background-color: rgb(255, 255, 255);
+}
+
+.hero {
+    min-height: 600px;
+}
+
+.coffee {
+    float: left;
+    margin-right: 16px;
+    width: 600px;
+    height: 600px;
+}
+
+.cava-navigation {
+    font-family: "Dela Gothic One", sans-serif;
+    font-weight: 100;
+    font-style: normal;
+    float: right;
+    margin-left: 16px;
+    padding-right: 12vw;
+    margin-top: 170px;
+    font-size: 75px;
+}
+
+.plvin {
+    color: rgb(255, 255, 255);
+}
+
+.dvmenu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: goldenrod;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    border: none;
+    border-radius: 40px;
+    width: 200px;
+    height: 75px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.about-btn {
+    background-color: white;
+    color: black;
+    border: none;
+    border-radius: 40px;
+    width: 200px;
+    height: 75px;
+    font-size: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-one {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-one:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.menu-section {
+    clear: both;
+    margin-top: 80px;
+    padding: 70px 8%;
+    background: #f7f1e8;
+    color: #3b241b;
+}
+
+.menu-section h2 {
+    margin-bottom: 40px;
+    color: #5B1A2A;
+    font-family: "Dela Gothic One", sans-serif;
+    font-size: 42px;
+    text-align: center;
+}
+
+.menu-grid {
+    display: grid;
+    max-width: 1000px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin: 0 auto;
+}
+
+.menu-card {
+    padding: 25px;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(45, 28, 20, 0.1);
+}
+
+.menu-card h3 {
+    margin-bottom: 18px;
+    color: #5B1A2A;
+    font-size: 22px;
+}
+
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee4d9;
+}
+
+.menu-item:last-child {
+    border-bottom: none;
+}
+
+.menu-item span:last-child {
+    flex-shrink: 0;
+    color: #9a6824;
+    font-weight: bold;
+}
+
+.about-card {
+  
+  background-color: white;
+  border-radius: 15px;
+  overflow: hidden;
+  transform: translateY(500px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+  width: 900px;
+  height: 500px;
+  width: calc(100% + 0px);
+  transform: translateX(-0px);
+  transform: translateY(-50px);
+  transform: translateY(50px);
+}
+
+.about-content {
+font-size: 18px;
+}
+
+.about-content h2 {
+  display: flex;
+  justify-content: center;
+font-size: 100px;
+color: black;
+margin-bottom: 30px;
+}
+
+.about-content p {
+  color: black;
+  font-size: 50px;
+}
