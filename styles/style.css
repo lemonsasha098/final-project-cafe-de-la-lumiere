@@ -1,226 +1,477 @@
 html {
-    scroll-behavior: smooth;
+  scroll-behavior: smooth;
 }
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 18px 48px;
-    margin-right: 50px;
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    width: 100%;
-    background: #ffffff;
-    padding: 18px 48px;
-    z-index: 100;
-    color: black;
-}
-
-.logo {
-    text-decoration: none;
-    color: black;
-    font-size: 30px;
-}
-
-.nav a {
-    position: relative;
-    display: inline-block;
-    padding: 6px 0;
-    text-decoration: none;
-    color: #000000;
-}
-
-.nav a::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    height: 2px;
-    background: #5B1A2A;
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform .3s ease;
-}
-
-.nav a:hover::after {
-    transform: scaleX(1);
-}
-
-.nav {
-    display: flex;
-    gap: 25px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-    margin: 0;
-    min-height: 100vh;
-    background-image:
-        linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)),
-        url("../images/coffee-bg.png");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    color: white;
-    margin-top: 80px;
-    background-color: rgb(255, 255, 255);
+  min-height: 100vh;
+  margin: 0;
+  margin-top: 80px;
+  background-color: #fff;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)),
+    url("../images/coffee-bg.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  right: 0;
+  left: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  padding: 18px 48px;
+  background: #fff;
+  color: #000;
+}
+
+.logo {
+  color: #000;
+  font-size: 30px;
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  gap: 25px;
+}
+
+.nav a {
+  position: relative;
+  display: inline-block;
+  padding: 6px 0;
+  color: #000;
+  text-decoration: none;
+}
+
+.nav a::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+
+  height: 2px;
+  background: #5b1a2a;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.nav a:hover::after {
+  transform: scaleX(1);
 }
 
 .hero {
-    min-height: 600px;
+  min-height: 600px;
+  padding: 30px 5%;
 }
 
 .coffee {
-    float: left;
-    margin-right: 16px;
-    width: 600px;
-    height: 600px;
+  float: left;
+  width: min(48%, 600px);
+  height: 600px;
+  margin-right: 16px;
+  object-fit: contain;
 }
 
 .cava-navigation {
-    font-family: "Dela Gothic One", sans-serif;
-    font-weight: 100;
-    font-style: normal;
-    float: right;
-    margin-left: 16px;
-    padding-right: 12vw;
-    margin-top: 170px;
-    font-size: 75px;
+  float: right;
+  margin-top: 100px;
+  padding-right: 5vw;
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: clamp(42px, 6vw, 75px);
+  font-style: normal;
+  font-weight: 400;
 }
 
 .plvin {
-    color: rgb(255, 255, 255);
-}
-
-.dvmenu-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background-color: goldenrod;
-    color: white;
-    font-weight: bold;
-    text-decoration: none;
-    border: none;
-    border-radius: 40px;
-    width: 200px;
-    height: 75px;
-    font-size: 18px;
-    cursor: pointer;
-}
-
-.about-btn {
-    background-color: white;
-    color: black;
-    border: none;
-    border-radius: 40px;
-    width: 200px;
-    height: 75px;
-    font-size: 20px;
-    cursor: pointer;
-    font-weight: bold;
+  color: #fff;
 }
 
 .btn-one {
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  margin-top: 24px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-one:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+  transform: translateY(-4px);
 }
 
-.menu-section {
-    clear: both;
-    margin-top: 80px;
-    padding: 70px 8%;
-    background: #f7f1e8;
-    color: #3b241b;
+.dvmenu-btn,
+.contact-abt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 200px;
+  min-height: 60px;
+  border: 0;
+  border-radius: 40px;
+  background: goldenrod;
+  color: #fff;
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: 700;
 }
 
-.menu-section h2 {
-    margin-bottom: 40px;
-    color: #5B1A2A;
-    font-family: "Dela Gothic One", sans-serif;
-    font-size: 42px;
-    text-align: center;
-}
 
-.menu-grid {
-    display: grid;
-    max-width: 1000px;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-    margin: 0 auto;
-}
-
-.menu-card {
-    padding: 25px;
-    border-radius: 18px;
-    background: #ffffff;
-    box-shadow: 0 8px 24px rgba(45, 28, 20, 0.1);
-}
-
-.menu-card h3 {
-    margin-bottom: 18px;
-    color: #5B1A2A;
-    font-size: 22px;
-}
-
-.menu-item {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 12px 0;
-    border-bottom: 1px solid #eee4d9;
-}
-
-.menu-item:last-child {
-    border-bottom: none;
-}
-
-.menu-item span:last-child {
-    flex-shrink: 0;
-    color: #9a6824;
-    font-weight: bold;
+.about {
+  clear: both;
+  padding: 50px 6%;
 }
 
 .about-card {
-  
-  background-color: white;
-  border-radius: 15px;
-  overflow: hidden;
-  transform: translateY(500px);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
-  width: 900px;
-  height: 500px;
-  width: calc(100% + 0px);
-  transform: translateX(-0px);
-  transform: translateY(-50px);
-  transform: translateY(50px);
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(28px, 6vw, 64px);
+  border-radius: 18px;
+  background: #fff;
+  color: black;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
 }
 
-.about-content {
-font-size: 18px;
+.about-label {
+  color: black;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
 }
 
 .about-content h2 {
-  display: flex;
-  justify-content: center;
-font-size: 100px;
-color: black;
-margin-bottom: 30px;
+  margin: 18px 0;
+  color: black;
+  font-size: clamp(36px, 6vw, 64px);
+  line-height: 1.08;
 }
 
-.about-content p {
+.about-description {
+  max-width: 720px;
   color: black;
-  font-size: 50px;
+  font-size: clamp(16px, 2vw, 20px);
+  line-height: 1.7;
+}
+
+.about-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 40px;
+  padding-top: 26px;
+  border-top: 1px solid #eee4d9;
+}
+
+.about-number {
+  color: black;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.about-item h3 {
+  margin: 12px 0 8px;
+  color: #5b1a2a;
+  font-size: 18px;
+}
+
+.about-item p {
+  color: #746b63;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.contact-abt-btn {
+  margin-top: 32px;
+  padding: 0 24px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-abt-btn:hover {
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+  transform: translateY(-3px);
+}
+
+
+
+.gallery {
+  clear: both;
+  padding: 50px 6%;
+  color: #fff;
+}
+
+.gallery h2 {
+  margin-bottom: 24px;
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: clamp(32px, 5vw, 52px);
+}
+
+.gallery-images {
+  display: flex;
+  max-width: 1100px;
+  
+}
+
+.gallery-images img {
+  display: flex;
+  width: 500px;
+  max-height: 500px;
+  border-radius: 16px;
+  object-fit: cover;
+  margin-top: 50px;
+  transform: translateX(400px);
+
+}
+
+
+.menu {
+  padding: 50px 6%;
+  scroll-margin-top: 80px;
+}
+
+.menu-card {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(28px, 6vw, 64px);
+  border-radius: 18px;
+  background: #fff;
+  color: #000;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+}
+
+.menu-card h2 {
+  margin-bottom: 32px;
+  text-align: center;
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: clamp(32px, 5vw, 52px);
+}
+
+.menu-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 48px;
+}
+
+.menu-card h3 {
+  margin-bottom: 12px;
+  color: #5b1a2a;
+  font-size: 24px;
+}
+
+.menu-list {
+  list-style: none;
+}
+
+.price {
+  margin-left: 8px;
+}
+
+.contacts-card {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(28px, 6vw, 64px);
+  border-radius: 18px;
+  background: #fff;
+  color: #000;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+}
+
+
+.contacts-card h2 {
+  margin-bottom: 32px;
+  text-align: center;
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: bold;
+}
+
+
+.order-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 28px;
+  padding: 0 28px;
+  min-height: 56px;
+  border-radius: 40px;
+  background: goldenrod;
+  color: #fff;
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: 700;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.order-btn:hover {
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+  transform: translateY(-3px);
+}
+
+
+.footer {
+  margin-top: 50px;
+  padding: 48px 6% 20px;
+  background: #3a3a3a;
+  color: #ddd;
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 32px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.footer-col h4 {
+  margin-bottom: 14px;
+  color: #fff;
+  font-size: 18px;
+}
+
+.footer-col p,
+.footer-col a {
+  display: block;
+  margin-bottom: 8px;
+  color: #ccc;
+  font-size: 14px;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.footer-col a:hover {
+  color: goldenrod;
+}
+
+.footer-order {
+  display: inline-block;
+  margin-top: 6px;
+  color: goldenrod;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.footer-order:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  max-width: 1100px;
+  margin: 32px auto 0;
+  padding-top: 16px;
+  border-top: 1px solid #555;
+  color: #aaa;
+  font-size: 13px;
+  text-align: center;
+}
+
+
+.modal-toggle {
+  display: none;
+}
+
+.modal {
+  position: fixed;
+  z-index: 200;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-toggle:checked ~ .modal {
+  display: flex;
+}
+
+.modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  cursor: pointer;
+}
+
+.modal-box {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 36px 32px;
+  border-radius: 18px;
+  background: #fff;
+  color: #000;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+}
+
+.modal-box h2 {
+  margin-bottom: 20px;
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: 28px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  color: #000;
+  cursor: pointer;
+  font-size: 32px;
+  line-height: 1;
+}
+
+.order-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.order-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.order-form input,
+.order-form textarea {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.order-form input:focus,
+.order-form textarea:focus {
+  border-color: goldenrod;
+  outline: none;
+}
+
+.order-submit {
+  min-height: 50px;
+  border: 0;
+  border-radius: 40px;
+  background: goldenrod;
+  color: #fff;
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: 700;
 }
